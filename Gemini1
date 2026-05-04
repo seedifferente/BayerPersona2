@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAP Investor | Diversifica tu Portafolio</title>
+    <!-- Importamos Tailwind CSS de forma sencilla para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Importamos una fuente limpia y moderna (Montserrat simula muy bien la Century Gothic solicitada) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Configuramos los colores de la marca: Azul (seguridad) y Verde (crecimiento) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gap-blue': '#0A2540',
+                        'gap-green': '#00D084',
+                        'gap-light': '#F3F4F6'
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Transiciones suaves para elementos interactivos */
+        .smooth-transition {
+            transition: all 0.3s ease;
+        }
+        
+        /* Animación de fade-in para el texto de WhatsApp */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Ocultar barra de scroll para un aspecto más limpio */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0A2540;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+
+    <!-- ==========================================
+         HEADER / MENÚ SUPERIOR
+         ========================================== -->
+    <header class="fixed w-full bg-white shadow-md z-50 top-0">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo Marca -->
+            <div class="text-2xl font-extrabold text-gap-blue tracking-tight">
+                seedifferente<span class="text-gap-green">.</span>
+            </div>
+            
+            <!-- Botones Header -->
+            <div class="hidden md:flex items-center space-x-4">
+                <!-- Enlace directo para quienes ya quieren registrarse -->
+                <a href="https://www.vtmarkets.net/trade-now/?affid=NzI1NTEwNg==&invitecode=QhCdD1ls" target="_blank" class="text-gap-blue font-semibold hover:text-gap-green smooth-transition">
+                    Abre tu Cuenta
+                </a>
+                <!-- CTA Principal a WhatsApp -->
+                <a href="https://wa.me/573024782828?text=Hola,%20quiero%20descubrir%20mi%20perfil%20de%20riesgo%20y%20diversificar%20mi%20portafolio." target="_blank" class="bg-gap-blue text-white px-5 py-2 rounded-full font-semibold hover:bg-gap-green smooth-transition shadow-lg">
+                    Asesoría Gratuita
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         1. HERO SECTION (Enfoque: Inversionista/Empresario)
+         ========================================== -->
+    <section id="hero-section" class="pt-32 pb-20 px-4 bg-gap-light relative overflow-hidden">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center">
+            
+            <!-- Textos Hero -->
+            <div class="md:w-1/2 z-10">
+                <span class="text-gap-green font-bold tracking-wider uppercase text-sm mb-2 block">Para Emprendedoras sin tiempo</span>
+                <!-- Headline (Máx 12 palabras enfocadas en la falta de tiempo y diversificación) -->
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gap-blue leading-tight mb-6">
+                    Haz crecer tu dinero sin sumarle más tareas a tu día.
+                </h1>
+                <!-- Subheadline -->
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    Un sistema automatizado de inversión para emprendedoras saturadas. Delega el crecimiento de tus ahorros con nuestra tecnología, manteniendo el control total de tu capital y cero estrés adicional.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <!-- CTA Principal -->
+                    <a href="https://wa.me/573024782828?text=Hola,%20quiero%20descubrir%20mi%20perfil%20de%20riesgo%20y%20diversificar%20mi%20portafolio." target="_blank" class="bg-gap-green text-white text-center px-8 py-4 rounded-full font-bold text-lg hover:bg-gap-blue smooth-transition shadow-xl">
+                        Reserva tu Asesoría Gratuita
+                    </a>
+                    <!-- Enlace directo secundario -->
+                    <a href="https://www.vtmarkets.net/trade-now/?affid=NzI1NTEwNg==&invitecode=QhCdD1ls" target="_blank" class="border-2 border-gap-blue text-gap-blue text-center px-8 py-4 rounded-full font-bold text-lg hover:bg-gap-blue hover:text-white smooth-transition">
+                        Abre tu Cuenta
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Imagen Hero (Placeholder estilo Inversionista/Empresario) -->
+            <div class="md:w-1/2 mt-12 md:mt-0 relative">
+                <!-- Se simula la imagen solicitada: Un empresario revisando su portafolio rápidamente -->
+                <div class="w-full h-96 bg-gray-300 rounded-2xl shadow-2xl overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Emprendedora ocupada" class="w-full h-full object-cover opacity-90">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gap-blue/50 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. BULLETS / BENEFICIOS (Medibles y concretos)
+         ========================================== -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- Beneficio 1: Tiempo / Automatización -->
+                <div class="bg-gap-light p-8 rounded-2xl border-l-4 border-gap-green shadow-sm hover:shadow-md smooth-transition">
+                    <div class="text-4xl mb-4">⏱️</div>
+                    <h3 class="text-xl font-bold text-gap-blue mb-3">0 Tareas Adicionales</h3>
+                    <p class="text-gray-600">
+                        Sabemos que tu negocio te consume. Nuestra tecnología automatiza las operaciones financieras para que diversifiques sin tener que aprender de gráficas ni estresarte.
+                    </p>
+                </div>
+                
+                <!-- Beneficio 2: Control Total -->
+                <div class="bg-gap-light p-8 rounded-2xl border-l-4 border-gap-blue shadow-sm hover:shadow-md smooth-transition">
+                    <div class="text-4xl mb-4">🔐</div>
+                    <h3 class="text-xl font-bold text-gap-blue mb-3">Control de tu Capital</h3>
+                    <p class="text-gray-600">
+                        El dinero de tu esfuerzo está seguro. Fondeas directamente en un bróker regulado y tienes acceso 24/7 a tus retiros. Nunca nos entregas tu capital.
+                    </p>
+                </div>
+                
+                <!-- Beneficio 3: Modelo 50/50 -->
+                <div class="bg-gap-light p-8 rounded-2xl border-l-4 border-gap-green shadow-sm hover:shadow-md smooth-transition">
+                    <div class="text-4xl mb-4">⚖️</div>
+                    <h3 class="text-xl font-bold text-gap-blue mb-3">Sin Cuotas que Asfixien</h3>
+                    <p class="text-gray-600">
+                        No cobramos mensualidades fijas. Solo compartimos el 50% de las ganancias generadas. Si no ganamos, tú no pagas. El modelo más justo para cuidar tu flujo de caja.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. CÓMO FUNCIONA (Proceso Simple)
+         ========================================== -->
+    <section class="py-20 px-4 bg-gap-blue text-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-16">
+                Diversifica tu patrimonio en <span class="text-gap-green">3 simples pasos</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Paso 1 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-gap-green text-gap-blue rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg z-10 relative">1</div>
+                    <h3 class="text-xl font-bold mb-3">Asesoría sin Tecnicismos</h3>
+                    <p class="text-gray-300">
+                        Hablamos claro. En una charla breve descubrimos tu perfil de riesgo para asegurarnos que la estrategia se ajuste a tu paz mental y metas.
+                    </p>
+                </div>
+                
+                <!-- Paso 2 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-gap-green text-gap-blue rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg z-10 relative">2</div>
+                    <h3 class="text-xl font-bold mb-3">Apertura en Minutos</h3>
+                    <p class="text-gray-300 mb-4">
+                        Creas tu cuenta personal en VT Markets (bróker regulado) y aportas tu capital por PSE, Tarjeta de crédito o Crypto. Rápido y seguro.
+                    </p>
+                    <a href="https://www.vtmarkets.net/trade-now/?affid=NzI1NTEwNg==&invitecode=QhCdD1ls" target="_blank" class="inline-block border border-gap-green text-gap-green px-4 py-2 rounded-full text-sm font-bold hover:bg-gap-green hover:text-gap-blue smooth-transition">
+                        Abre tu Cuenta aquí
+                    </a>
+                </div>
+                
+                <!-- Paso 3 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-gap-green text-gap-blue rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg z-10 relative">3</div>
+                    <h3 class="text-xl font-bold mb-3">Delega y Olvídate</h3>
+                    <p class="text-gray-300">
+                        Nuestra tecnología replica las decisiones de inversión en tu cuenta automáticamente. Tú concéntrate en sacar adelante tu negocio.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. CONFIANZA / PRUEBA SOCIAL
+         ========================================== -->
+    <section class="py-20 px-4 bg-gap-light">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-extrabold text-gap-blue mb-10">La herramienta de Gestores Bursátiles para el mundo real</h2>
+            
+            <div class="bg-white p-10 rounded-3xl shadow-xl relative">
+                <div class="text-gap-green text-6xl absolute -top-6 left-10 opacity-50">"</div>
+                <p class="text-xl italic text-gray-700 mb-6 relative z-10">
+                    "Mi emprendimiento me consume 14 horas al día. Quería invertir mis ahorros pero pensar en aprender a hacer trading me generaba más ansiedad. GAP Investor me permitió delegar esto por completo, sabiendo que mi dinero sigue en mi cuenta y que solo cobran si hay resultados reales."
+                </p>
+                <div class="flex items-center justify-center">
+                    <div class="w-12 h-12 bg-gray-300 rounded-full mr-4 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Laura S." class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-left">
+                        <p class="font-bold text-gap-blue">Laura S.</p>
+                        <p class="text-sm text-gray-500">Fundadora de marca de moda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. FAQs (Resolviendo objeciones del Persona 2)
+         ========================================== -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-extrabold text-center text-gap-blue mb-12">Preguntas Frecuentes de Inversionistas</h2>
+            
+            <div class="space-y-6">
+                <!-- FAQ 1: Objeción de control de capital -->
+                <div class="border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-xl font-bold text-gap-blue mb-2">¿Tengo que saber de finanzas o dedicarle tiempo?</h3>
+                    <p class="text-gray-600">
+                        No. Entendemos que tu prioridad es tu negocio. Nuestro sistema automatizado se encarga del análisis y la operativa diaria. Tú solo revisas los resultados desde tu celular cuando tengas tiempo, sin estrés ni curvas de aprendizaje.
+                    </p>
+                </div>
+                
+                <!-- FAQ 2: Objeción de cobros/comisiones -->
+                <div class="border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-xl font-bold text-gap-blue mb-2">¿Tengo que entregarles el dinero de mi negocio?</h3>
+                    <p class="text-gray-600">
+                        Nunca. Tú abres tu propia cuenta en un bróker regulado y fondeas allí. El capital siempre está bajo tu control y puedes retirarlo cuando lo decidas. Nosotros solo conectamos nuestra tecnología para operar, pero no podemos tocar tus fondos.
+                    </p>
+                </div>
+                
+                <!-- FAQ 3: Objeción de experiencia/confianza -->
+                <div class="border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-xl font-bold text-gap-blue mb-2">¿Por qué el modelo es 50/50 y no una cuota mensual?</h3>
+                    <p class="text-gray-600">
+                        Porque sabemos lo difícil que es mantener el flujo de caja en un emprendimiento. No queremos ser un gasto fijo mensual para ti. Con el 50/50 nos aseguramos de estar en el mismo barco: si tu cuenta crece, ganamos ambos; si hay meses de rentabilidad negativa, nosotros asumimos el costo operativo.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://wa.me/573024782828?text=Hola,%20quiero%20descubrir%20mi%20perfil%20de%20riesgo%20y%20diversificar%20mi%20portafolio." target="_blank" class="inline-block bg-gap-blue text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-gap-green smooth-transition shadow-xl">
+                    Solicita tu Asesoría Gratuita Hoy
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="bg-gray-900 text-gray-400 py-10 px-4 text-center">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="text-xl font-extrabold text-white mb-4 md:mb-0">
+                seedifferente<span class="text-gap-green">.</span>
+            </div>
+            <p class="text-sm">© 2026 seedifferente.com | Gestores Bursátiles. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BOTÓN FLOTANTE WHATSAPP (Con lógica JS)
+         ========================================== -->
+    <!-- Contenedor general fijado en la parte inferior derecha -->
+    <div id="whatsapp-container" class="fixed bottom-6 right-6 z-50 flex items-center justify-end group">
+        
+        <!-- Burbuja de texto (El mensaje cambia según el scroll) -->
+        <div id="wa-text-bubble" class="bg-white text-gap-blue font-bold px-4 py-2 rounded-lg shadow-lg mr-3 text-sm border border-gray-100 hidden sm:block">
+            ¿Delegamos tus inversiones?
+        </div>
+            </div>
+            
+            <!-- Imagen Hero (Placeholder estilo Inversionista/Empresario) -->
+            <div class="md:w-1/2 mt-12 md:mt-0 relative">
+                <!-- Se simula la imagen solicitada: Un empresario revisando su portafolio rápidamente -->
+                <div class="w-full h-96 bg-gray-300 rounded-2xl shadow-2xl overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Empresario Inversionista" class="w-full h-full object-cover opacity-90">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gap-blue/50 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. BULLETS / BENEFICIOS (Medibles y concretos)
+         ========================================== -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- Beneficio 1: Tiempo / Automatización -->
+                <div class="bg-gap-light p-8 rounded-2xl border-l-4 border-gap-green shadow-sm hover:shadow-md smooth-transition">
+                    <div class="text-4xl mb-4">⏱️</div>
+                    <h3 class="text-xl font-bold text-gap-blue mb-3">0 Horas de Pantalla</h3>
+                    <p class="text-gray-600">
+                        Nuestra tecnología automatiza las operaciones financieras. Accedes a la experiencia de más de 10 años en el mercado sin tener que analizar gráficas diariamente.
+                    </p>
+                </div>
+                
+                <!-- Beneficio 2: Control Total -->
+                <div class="bg-gap-light p-8 rounded-2xl border-l-4 border-gap-blue shadow-sm hover:shadow-md smooth-transition">
+                    <div class="text-4xl mb-4">🔐</div>
+                    <h3 class="text-xl font-bold text-gap-blue mb-3">Control de tu Capital</h3>
+                    <p class="text-gray-600">
+                        Nunca nos entregas tu dinero. Fondeas directamente en un bróker regulado y tienes acceso 24/7 a tus retiros. Nosotros solo conectamos la estrategia.
+                    </p>
+                </div>
+                
+                <!-- Beneficio 3: Modelo 50/50 -->
+                <div class="bg-gap-light p-8 rounded-2xl border-l-4 border-gap-green shadow-sm hover:shadow-md smooth-transition">
+                    <div class="text-4xl mb-4">⚖️</div>
+                    <h3 class="text-xl font-bold text-gap-blue mb-3">Alineación 50/50</h3>
+                    <p class="text-gray-600">
+                        Sin cuotas de manejo. Solo compartimos el 50% de las ganancias generadas. Si hay rentabilidad negativa, nuestro equipo asume los costos operativos.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. CÓMO FUNCIONA (Proceso Simple)
+         ========================================== -->
+    <section class="py-20 px-4 bg-gap-blue text-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-16">
+                Diversifica tu patrimonio en <span class="text-gap-green">3 simples pasos</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Paso 1 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-gap-green text-gap-blue rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg z-10 relative">1</div>
+                    <h3 class="text-xl font-bold mb-3">Asesoría Estratégica</h3>
+                    <p class="text-gray-300">
+                        Evaluamos tu portafolio actual y descubrimos tu perfil de riesgo para asegurarnos que nuestra estrategia de CFDs se ajusta a tus metas financieras.
+                    </p>
+                </div>
+                
+                <!-- Paso 2 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-gap-green text-gap-blue rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg z-10 relative">2</div>
+                    <h3 class="text-xl font-bold mb-3">Apertura y Fondeo</h3>
+                    <p class="text-gray-300 mb-4">
+                        Creas tu cuenta personal en VT Markets (bróker regulado) y aportas tu capital por PSE, Tarjeta de crédito o Billetera Crypto.
+                    </p>
+                    <a href="https://www.vtmarkets.net/trade-now/?affid=NzI1NTEwNg==&invitecode=QhCdD1ls" target="_blank" class="inline-block border border-gap-green text-gap-green px-4 py-2 rounded-full text-sm font-bold hover:bg-gap-green hover:text-gap-blue smooth-transition">
+                        Abre tu Cuenta aquí
+                    </a>
+                </div>
+                
+                <!-- Paso 3 -->
+                <div class="text-center relative">
+                    <div class="w-16 h-16 bg-gap-green text-gap-blue rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg z-10 relative">3</div>
+                    <h3 class="text-xl font-bold mb-3">Automatización Activa</h3>
+                    <p class="text-gray-300">
+                        Nuestra tecnología de Copy Trading replica instantáneamente las decisiones de nuestro equipo interdisciplinario en tu cuenta. Tú sigues con tu negocio.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. CONFIANZA / PRUEBA SOCIAL
+         ========================================== -->
+    <section class="py-20 px-4 bg-gap-light">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-extrabold text-gap-blue mb-10">La herramienta de Gestores Bursátiles para el mundo real</h2>
+            
+            <div class="bg-white p-10 rounded-3xl shadow-xl relative">
+                <div class="text-gap-green text-6xl absolute -top-6 left-10 opacity-50">"</div>
+                <p class="text-xl italic text-gray-700 mb-6 relative z-10">
+                    "Como empresario, generar flujo de caja es vital, pero no tengo tiempo para aprender a operar en bolsa. GAP Investor resolvió eso: diversifiqué mi liquidez, ellos operan, y el trato 50/50 me garantiza que sus intereses están alineados con los míos. El dinero nunca salió de mi control."
+                </p>
+                <div class="flex items-center justify-center">
+                    <div class="w-12 h-12 bg-gray-300 rounded-full mr-4 overflow-hidden">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Roberto M." class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-left">
+                        <p class="font-bold text-gap-blue">Roberto M.</p>
+                        <p class="text-sm text-gray-500">Empresario del sector logístico</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. FAQs (Resolviendo objeciones del Persona 2)
+         ========================================== -->
+    <section class="py-20 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-extrabold text-center text-gap-blue mb-12">Preguntas Frecuentes de Inversionistas</h2>
+            
+            <div class="space-y-6">
+                <!-- FAQ 1: Objeción de control de capital -->
+                <div class="border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-xl font-bold text-gap-blue mb-2">¿Tengo que entregarles el control de mi dinero?</h3>
+                    <p class="text-gray-600">
+                        Absolutamente no. Tu capital siempre estará en tus propias manos. Operas a través de tu cuenta personal en el bróker. Podrás administrar y retirar tus recursos desde el portal de clientes o app cuando lo decidas. Nosotros no tenemos acceso a tus cuentas, solo conectamos la estrategia de operaciones.
+                    </p>
+                </div>
+                
+                <!-- FAQ 2: Objeción de cobros/comisiones -->
+                <div class="border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-xl font-bold text-gap-blue mb-2">¿Por qué se reparten 50/50 los beneficios?</h3>
+                    <p class="text-gray-600">
+                        Entendemos el valor del capital y del conocimiento. No cobramos tarifas ocultas ni cuotas de gestión fijas. Los inversionistas y nuestro equipo se benefician por igual *solo* de la rentabilidad obtenida. En periodos de rentabilidad negativa, nuestro equipo asume sus propios costos operativos. Es el modelo más justo y transparente.
+                    </p>
+                </div>
+                
+                <!-- FAQ 3: Objeción de experiencia/confianza -->
+                <div class="border border-gray-200 rounded-xl p-6 shadow-sm">
+                    <h3 class="text-xl font-bold text-gap-blue mb-2">¿Quién opera realmente la estrategia?</h3>
+                    <p class="text-gray-600">
+                        Somos un equipo interdisciplinario de Traders y Gestores Bursátiles con conocimientos académicos en ciencias económicas y más de 10 años de experiencia en los mercados financieros. Administramos capital de inversionistas minoristas y empresas de fondeo institucional. No somos novatos jugando con tu patrimonio.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://wa.me/573024782828?text=Hola,%20quiero%20descubrir%20mi%20perfil%20de%20riesgo%20y%20diversificar%20mi%20portafolio." target="_blank" class="inline-block bg-gap-blue text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-gap-green smooth-transition shadow-xl">
+                    Solicita tu Asesoría Gratuita Hoy
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="bg-gray-900 text-gray-400 py-10 px-4 text-center">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="text-xl font-extrabold text-white mb-4 md:mb-0">
+                seedifferente<span class="text-gap-green">.</span>
+            </div>
+            <p class="text-sm">© 2026 seedifferente.com | Gestores Bursátiles. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         BOTÓN FLOTANTE WHATSAPP (Con lógica JS)
+         ========================================== -->
+    <!-- Contenedor general fijado en la parte inferior derecha -->
+    <div id="whatsapp-container" class="fixed bottom-6 right-6 z-50 flex items-center justify-end group">
+        
+        <!-- Burbuja de texto (El mensaje cambia según el scroll) -->
+        <div id="wa-text-bubble" class="bg-white text-gap-blue font-bold px-4 py-2 rounded-lg shadow-lg mr-3 text-sm border border-gray-100 hidden sm:block">
+            ¿Diversificamos tu portafolio?
+        </div>
+        
+        <!-- Ícono del botón -->
+        <a href="https://wa.me/573024782828?text=Hola,%20quiero%20descubrir%20mi%20perfil%20de%20riesgo%20y%20diversificar%20mi%20portafolio." target="_blank" class="w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 smooth-transition relative">
+            <!-- Icono SVG de WhatsApp -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+            </svg>
+            <!-- Badge de notificación simulada -->
+            <span class="absolute top-0 right-0 w-4 h-4 bg-red-500 border-2 border-white rounded-full"></span>
+        </a>
+    </div>
+
+    <!-- Script para cambiar el texto del botón de WhatsApp según la sección (Requerimiento técnico) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bubble = document.getElementById('wa-text-bubble');
+            const heroSection = document.getElementById('hero-section');
+            
+            // Función para actualizar el texto con animación
+            function updateBubbleText(newText) {
+                if (bubble.innerText !== newText) {
+                    // Quitamos la clase de animación para reiniciarla
+                    bubble.classList.remove('fade-in');
+                    // Pequeño timeout para que el DOM registre el cambio
+                    setTimeout(() => {
+                        bubble.innerText = newText;
+                        bubble.classList.add('fade-in');
+                    }, 50);
+                }
+            }
+
+            // Usamos el evento de scroll y getBoundingClientRect() para mayor precisión
+            window.addEventListener('scroll', function() {
+                // Obtenemos la posición de la sección hero respecto al viewport (pantalla)
+                const heroRect = heroSection.getBoundingClientRect();
+                
+                // Si el Hero todavía es visible en más de la mitad de la pantalla
+                if (heroRect.bottom > (window.innerHeight / 2)) {
+                    updateBubbleText('¿Delegamos tus inversiones?');
+                } else {
+                    // Si ya el usuario hizo scroll hacia abajo
+                    updateBubbleText('Asesoría gratis y sin tecnicismos');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
